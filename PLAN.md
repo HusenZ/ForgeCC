@@ -44,17 +44,26 @@ programs mean.
 ## Phase 2: native code generation (decided, not scheduled)
 
 Phase 1 runs programs only through the M5 interpreter. Phase 2 compiles them
-to native executables with a **hand-written AArch64 backend**. It uses no
-LLVM or Cranelift crates: the project builds offline with no third-party
-crates, LLVM is not installed on the development machine, and those crates
-may not be available from the package mirror.
+to native executables with a **hand-written AArch64 backend**, written in
+Rust like the rest of the compiler and, like it, with no third-party crates.
 
+- **Target CPU:** AArch64 (64-bit Arm, also called arm64), producing
+  Mach-O executables for macOS. This is the only planned target.
 - **Pipeline:** type-checked AST → a small intermediate representation
   (functions made of basic blocks) → AArch64 assembly text → assembled and
-  linked by the platform's own `as` and `cc`.
-- **Target:** AArch64 first, matching the development machine (Apple
-  silicon macOS). The target-specific code sits behind one interface so
-  x86-64 can be added later.
+  linked by the system's own `as` and `cc`.
+- **The development machine can assemble and run it.** It is an Apple M4
+  Mac (arm64), so AArch64 executables run natively, without emulation. Its
+  system `as` and `cc` are Apple clang 21. On 2026-12-17 a
+  hand-written AArch64 test program was assembled, linked and run there:
+  it printed its message and exited with the expected code. To repeat the
+  check, assemble any AArch64 file `hello.s` that defines `_main`:
+
+  ```sh
+  as -arch arm64 hello.s -o hello.o
+  cc -arch arm64 hello.o -o hello
+  ./hello
+  ```
 - **Runtime checks:** integer overflow, division by zero and failed
   `assert` are checked in the generated code and reported with the same
   `R0xxx` codes as the interpreter.
@@ -76,4 +85,4 @@ Language decisions taken while implementing are recorded in
 
 | Date | Decision |
 |---|---|
-| 2026-12-17 | Native code generation uses a hand-written AArch64 backend that emits assembly for the system `as` and `cc`; no LLVM or Cranelift (see Phase 2). |
+| 2026-12-17 | Native code generation uses a hand-written backend for AArch64 (arm64, macOS) that emits assembly for the system `as` and `cc` (see Phase 2). |
