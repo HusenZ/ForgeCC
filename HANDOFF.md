@@ -84,13 +84,9 @@ examples/                          example programs
 ## 3. Building and testing
 
 Requirements: Rust with edition 2024 (1.85 or newer). The project was
-developed and tested only on **Rust 1.100.1** (stable, aarch64 macOS); the
-1.85 minimum in `Cargo.toml` is the edition's floor and has not been tested.
-No network is needed: there are no third-party crates.
-
-> **Homebrew `rustup`:** if `cargo` is "not found" but `rustup` works, the
-> toolchain proxies are not on `PATH`. Add them with
-> `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"`.
+developed and tested only with **Rust 1.100.1** (stable) on a single arm64
+machine; the 1.85 minimum in `Cargo.toml` is the edition's floor and has not
+been tested. No network is needed: there are no third-party crates.
 
 ```sh
 cargo build --workspace --offline

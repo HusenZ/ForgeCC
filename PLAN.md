@@ -47,21 +47,21 @@ Phase 1 runs programs only through the M5 interpreter. Phase 2 compiles them
 to native executables with a **hand-written AArch64 backend**, written in
 Rust like the rest of the compiler and, like it, with no third-party crates.
 
-- **Target CPU:** AArch64 (64-bit Arm, also called arm64), producing
-  Mach-O executables for macOS. This is the only planned target.
+- **Target CPU:** AArch64 (64-bit Arm, also called arm64). This is the
+  only planned CPU target.
 - **Pipeline:** type-checked AST → a small intermediate representation
   (functions made of basic blocks) → AArch64 assembly text → assembled and
   linked by the system's own `as` and `cc`.
-- **The development machine can assemble and run it.** It is an Apple M4
-  Mac (arm64), so AArch64 executables run natively, without emulation. Its
-  system `as` and `cc` are Apple clang 21. On 2026-12-17 a
-  hand-written AArch64 test program was assembled, linked and run there:
-  it printed its message and exited with the expected code. To repeat the
-  check, assemble any AArch64 file `hello.s` that defines `_main`:
+- **The development machine can assemble and run it.** It is an arm64
+  machine, so AArch64 executables run natively, without emulation. On
+  2026-12-17 a hand-written AArch64 test program was assembled with its
+  system `as`, linked with its `cc` and run there: it printed its message
+  and exited with the expected code. To repeat the check with a small
+  AArch64 assembly program `hello.s`:
 
   ```sh
-  as -arch arm64 hello.s -o hello.o
-  cc -arch arm64 hello.o -o hello
+  as hello.s -o hello.o
+  cc hello.o -o hello
   ./hello
   ```
 - **Runtime checks:** integer overflow, division by zero and failed
@@ -85,4 +85,4 @@ Language decisions taken while implementing are recorded in
 
 | Date | Decision |
 |---|---|
-| 2026-12-17 | Native code generation uses a hand-written backend for AArch64 (arm64, macOS) that emits assembly for the system `as` and `cc` (see Phase 2). |
+| 2026-12-17 | Native code generation uses a hand-written backend for AArch64 (arm64) that emits assembly for the system `as` and `cc` (see Phase 2). |
