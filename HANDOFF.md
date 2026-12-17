@@ -1,10 +1,10 @@
 # ForgeCC Handoff: after M0 and M1
 
-This document is for whoever implements the next milestone (M2, the parser).
-It describes what exists, how it fits together, the rules the code follows,
-and exactly what to do next. You should not need any other context.
+This document records the state of ForgeCC after M0 and M1 and the plan for
+the next milestone (M2, the parser): what exists, how it fits together, the
+rules the code follows, and the concrete next steps.
 
-Read these first:
+Related documents:
 
 - [docs/spec.md](docs/spec.md): the language. §3–§4 are implemented; §5
   (syntax) is what M2 implements.
@@ -177,9 +177,10 @@ messages such as "expected `;`, found identifier".
 1. The token list ends with exactly one `Eof`, an empty span at the end of the
    file. No other token is empty.
 2. Every `Error` token has exactly one diagnostic whose primary span equals
-   the token's span, and there are no other lexical diagnostics. **The
-   parser must never report an error at an `Error` token**; treat it as an
-   error expression and recover silently.
+   the token's span, and there are no other lexical diagnostics. The lexer
+   has already explained an `Error` token, so the parser adds no second
+   diagnostic for it: it parses the token as an error expression and
+   continues, and each mistake produces exactly one message.
 3. Every `IntLit` satisfies `parse_int_literal(text).is_some()`.
 4. Every `Ident` is ASCII, starts with a letter or `_`, and is not a keyword.
 5. Every span starts and ends on a character boundary.
@@ -329,9 +330,10 @@ pub struct ParseOutput { pub module: Module, pub diagnostics: Vec<Diagnostic> }
 - Statements follow spec §5.3: a block or `if` at the start of a statement
   ends at its `}`; assignment is `expression "=" expression ";"` and the left
   side must be a name (`E0206`).
-- Error recovery: on an unexpected token, report once, insert
+- Error recovery: on an unexpected token, emit one diagnostic, insert
   `ExprKind::Error`, and skip to a synchronisation point (`;`, `}` or `fn`).
-  Never report at an `Error` token from the lexer.
+  An `Error` token from the lexer already has its diagnostic, so the parser
+  treats it as an error expression without adding another one.
 - Count nesting depth; past 256 report `E0208` and stop descending. This is
   what keeps `((((...))))` from overflowing the stack.
 
@@ -377,8 +379,8 @@ annotated UI test, and every example program parses without diagnostics.
    stage's range, with a UI test. Codes are never reused or renumbered.
 5. **Spans are half-open byte ranges** carried by every token and AST node.
    Build them with `SourceFile::span`, which clamps to the file.
-6. **The lexer stays independent:** the parser consumes only `lex` output and
-   never re-reports `Error` tokens.
+6. **The lexer stays independent:** the parser consumes only `lex` output,
+   and each `Error` token keeps the single diagnostic the lexer gave it.
 7. **The AST is immutable after parsing**, stored in per-function arenas with
    function-local IDs. Later stages write side tables keyed by those IDs.
 8. **Lexical and syntax errors stop the pipeline** before name resolution.
@@ -390,8 +392,10 @@ annotated UI test, and every example program parses without diagnostics.
     shorten long text) before putting it in a message.
 12. **The spec is the source of truth.** A change in behaviour updates
     `docs/spec.md` in the same commit.
-13. **Never weaken or delete a test to make a check pass**, and never bless
-    golden files without reading the diff.
+13. **Tests keep their strength:** a failing test is fixed by fixing the
+    code (or a genuinely wrong test), not by loosening or deleting it, and
+    regenerated golden files are reviewed line by line before they are
+    committed.
 14. **Lints stay on:** no `unsafe`, public items documented, clippy clean with
     `-D warnings`, rustfmt formatted.
 

@@ -32,8 +32,8 @@ steps.
 
 ## Building and testing
 
-You need Rust with edition 2024 support (1.85 or newer; developed on 1.100.1).
-No network access is needed.
+Requirements: Rust with edition 2024 support (1.85 or newer; developed on
+1.100.1). No network access is needed.
 
 ```sh
 cargo build --workspace --offline
