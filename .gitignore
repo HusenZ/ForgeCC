@@ -1,0 +1,9 @@
+# Build output
+/target/
+
+# Editor and OS files
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

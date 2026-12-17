@@ -1,0 +1,20 @@
+// Early returns, short-circuit `&&`, and functions that call each other.
+// Functions may be declared in any order.
+
+fn is_prime(n: int) -> bool {
+    if n < 2 { return false; }
+    let mut d = 2;
+    while d * d <= n {
+        if n % d == 0 { return false; }
+        d = d + 1;
+    }
+    true
+}
+
+fn is_even(n: int) -> bool { if n == 0 { true } else { is_odd(n - 1) } }
+fn is_odd(n: int) -> bool  { if n == 0 { false } else { is_even(n - 1) } }
+
+fn main() {
+    let n = 97;
+    print(is_prime(n) && is_odd(n)); // true
+}

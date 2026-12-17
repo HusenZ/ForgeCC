@@ -1,0 +1,7 @@
+error[E0101]: unexpected character `\u{feff}`
+ --> tests/ui/lex/bom.forge:4:2
+  |
+4 | x�y //~ ERROR E0101
+  |  ^
+  |
+  = help: U+FEFF is an invisible formatting character; delete it

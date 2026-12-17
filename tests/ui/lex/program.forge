@@ -1,0 +1,23 @@
+// A complete, valid program that uses every kind of token.
+
+fn gcd(a: int, b: int) -> int {
+    let mut x = a;
+    let mut y = b;
+    while y != 0 {
+        let t = y;
+        y = x % y;
+        x = t;
+    }
+    x
+}
+
+fn check(big: int) -> bool {
+    let e: bool = 1 + 2 * 3 - 4 / 2 >= 0 && 1 <= 2 && 3 > 2 && !(big < 0);
+    e == true || false
+}
+
+fn main() {
+    let big = 9223372036854775807;
+    if check(big) { print(gcd(48, 18)); } else { assert(false); }
+    return;
+}

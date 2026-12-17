@@ -1,0 +1,7 @@
+error[E0100]: source file is not valid UTF-8
+ --> tests/ui/lex/invalid_utf8.forge:2:9
+  |
+2 | let y = ��; //~ ERROR E0100
+  |         ^ invalid byte sequence 0xFF
+  |
+  = note: ForgeCC source files must be encoded as UTF-8

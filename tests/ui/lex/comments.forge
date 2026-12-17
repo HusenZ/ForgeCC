@@ -1,0 +1,7 @@
+// A line comment.
+fn // the `fn` before this comment is a keyword; this text is not
+/// Three slashes are still an ordinary comment.
+//// So are four.
+a/b // division, then a comment
+// Comments may contain any UTF-8: café 名前 🦀 and symbols @#$ "quotes" 0x1F 007
+x // a comment at the end of the file, with no newline after it

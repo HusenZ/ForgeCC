@@ -1,0 +1,4 @@
+// This file stops in the middle of a function, right after a number.
+fn main() {
+    let x = 1 & 2; //~ ERROR E0101
+    let y = 92233720368547758

@@ -1,0 +1,7 @@
+// Valid integer literals, including both ends of the `int` range.
+0 7 10 100 42
+9223372036854775807
+// The lexer accepts 2^63 so that the minimum value can be written:
+-9223372036854775808
+// A minus sign is always a separate token.
+-1 - 1 x-1

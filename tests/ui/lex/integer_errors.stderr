@@ -1,0 +1,73 @@
+error[E0104]: integer literal `9223372036854775809` is too large
+ --> tests/ui/lex/integer_errors.forge:2:1
+  |
+2 | 9223372036854775809 //~ ERROR E0104
+  | ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `int` values range from -9223372036854775808 to 9223372036854775807
+
+error[E0104]: integer literal `18446744073709551616` is too large
+ --> tests/ui/lex/integer_errors.forge:3:1
+  |
+3 | 18446744073709551616 //~ ERROR E0104
+  | ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `int` values range from -9223372036854775808 to 9223372036854775807
+
+error[E0104]: integer literal `99999999999999999999999999999999...` is too large
+ --> tests/ui/lex/integer_errors.forge:4:1
+  |
+4 | 99999999999999999999999999999999999999999999999999 //~ ERROR E0104
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `int` values range from -9223372036854775808 to 9223372036854775807
+
+error[E0105]: integer literal `007` has leading zeros
+ --> tests/ui/lex/integer_errors.forge:5:1
+  |
+5 | 007 //~ ERROR E0105
+  | ^^^
+  |
+  = note: leading zeros are not allowed, because other languages read them as octal
+  = help: write `7`
+
+error[E0105]: integer literal `00` has leading zeros
+ --> tests/ui/lex/integer_errors.forge:6:1
+  |
+6 | 00 //~ ERROR E0105
+  | ^^
+  |
+  = note: leading zeros are not allowed, because other languages read them as octal
+  = help: write `0`
+
+error[E0103]: invalid integer literal `123abc`
+ --> tests/ui/lex/integer_errors.forge:7:1
+  |
+7 | 123abc //~ ERROR E0103
+  | ^^^^^^
+  |
+  = help: integer literals may contain only the digits `0`-`9`; separate a number from a name with a space or an operator
+
+error[E0103]: invalid integer literal `1_000`
+ --> tests/ui/lex/integer_errors.forge:8:1
+  |
+8 | 1_000 //~ ERROR E0103
+  | ^^^^^
+  |
+  = help: digit separators (`_`) are not supported in integer literals
+
+error[E0103]: invalid integer literal `0x1F`
+ --> tests/ui/lex/integer_errors.forge:9:1
+  |
+9 | 0x1F //~ ERROR E0103
+  | ^^^^
+  |
+  = help: only decimal integer literals are supported
+
+error[E0103]: invalid integer literal `1e5`
+  --> tests/ui/lex/integer_errors.forge:10:1
+   |
+10 | 1e5 //~ ERROR E0103
+   | ^^^
+   |
+   = help: integer literals may contain only the digits `0`-`9`; separate a number from a name with a space or an operator

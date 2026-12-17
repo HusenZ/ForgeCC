@@ -1,0 +1,51 @@
+error[E0101]: unexpected character `\u{0}`
+ --> tests/ui/lex/control_and_invisible.forge:2:10
+  |
+2 | let a = 1�; //~ ERROR E0101
+  |          ^
+
+error[E0101]: unexpected characters `\u{1b}[`
+ --> tests/ui/lex/control_and_invisible.forge:3:1
+  |
+3 | �[31m //~ ERROR E0101 //~ ERROR E0103
+  | ^^
+
+error[E0103]: invalid integer literal `31m`
+ --> tests/ui/lex/control_and_invisible.forge:3:3
+  |
+3 | �[31m //~ ERROR E0101 //~ ERROR E0103
+  |   ^^^
+  |
+  = help: integer literals may contain only the digits `0`-`9`; separate a number from a name with a space or an operator
+
+error[E0101]: unexpected character `\u{200b}`
+ --> tests/ui/lex/control_and_invisible.forge:4:6
+  |
+4 | let b� = 2; //~ ERROR E0101
+  |      ^
+  |
+  = help: U+200B is an invisible formatting character; delete it
+
+error[E0101]: unexpected character `\u{a0}`
+ --> tests/ui/lex/control_and_invisible.forge:5:4
+  |
+5 | let c = 3; //~ ERROR E0101
+  |    ^
+  |
+  = help: U+00A0 is a whitespace character ForgeCC does not accept; use a space, tab or newline
+
+error[E0101]: unexpected character `\u{202e}`
+ --> tests/ui/lex/control_and_invisible.forge:6:10
+  |
+6 | let d = x�y; //~ ERROR E0101
+  |          ^
+  |
+  = help: U+202E is an invisible formatting character; delete it
+
+error[E0101]: unexpected character `\u{b}`
+ --> tests/ui/lex/control_and_invisible.forge:7:10
+  |
+7 | let e = 1�; //~ ERROR E0101
+  |          ^
+  |
+  = help: U+000B is a whitespace character ForgeCC does not accept; use a space, tab or newline

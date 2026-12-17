@@ -1,0 +1,14 @@
+// Lexical scopes and shadowing.
+
+fn main() {
+    let x = 10;
+    let x = x + 1;          // a new `x`; the right-hand side still sees the old one
+    {
+        let x = x * 2;      // only inside this block: 22
+        print(x);
+    }
+    print(x);               // 11
+    let sign = if x > 0 { 1 } else if x < 0 { -1 } else { 0 };
+    print(sign);            // 1
+    print(-9223372036854775808 < 9223372036854775807); // the full `int` range
+}

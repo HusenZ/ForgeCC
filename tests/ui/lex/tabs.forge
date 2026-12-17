@@ -1,0 +1,2 @@
+// Tabs are expanded to four spaces when a line is shown in a diagnostic.
+	let x	= @;	//~ ERROR E0101

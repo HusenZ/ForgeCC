@@ -1,0 +1,9 @@
+// Keywords, including the reserved type names `int` and `bool`.
+fn let mut if else while return true false int bool
+
+// Words that only look like keywords are identifiers.
+fnx _fn fn_ Fn FN iff if1 elsewhere lets mutable returns whiles
+truex false_ integer int_ Int boolean bool2
+
+// Other identifiers, including the built-in function names.
+_ __ _x1 a Z9_z camelCase snake_case print assert main

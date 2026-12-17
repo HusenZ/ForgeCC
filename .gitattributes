@@ -1,0 +1,10 @@
+# Test inputs must reach the lexer byte for byte: some use CRLF line endings,
+# tabs, a byte order mark or invalid UTF-8 on purpose. Never convert them.
+*.forge -text
+# Their trailing whitespace and CRLF endings are deliberate too, so git's
+# whitespace checks (`git diff --check`) skip the test inputs.
+tests/ui/**/*.forge -whitespace
+
+# Expected-output files are plain text; the test harness also normalises CRLF.
+*.tokens text eol=lf
+*.stderr text eol=lf

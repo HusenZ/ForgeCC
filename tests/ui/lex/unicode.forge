@@ -1,0 +1,7 @@
+// UTF-8 is allowed in comments: café, 名前, 🦀, Ünïcödé.
+let café = 1; //~ ERROR E0102
+let 名前 = 2; //~ ERROR E0102
+let crab = 🦀; //~ ERROR E0101
+let arrow = a → b; //~ ERROR E0101
+let digits = ١٢; //~ ERROR E0101
+let fine = 3; // still lexed normally

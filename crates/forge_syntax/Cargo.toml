@@ -1,0 +1,16 @@
+[package]
+name = "forge_syntax"
+description = "The ForgeCC lexer (M1); the parser and AST arrive in M2."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+forge_base.workspace = true
+forge_diag.workspace = true
+
+[lints]
+workspace = true

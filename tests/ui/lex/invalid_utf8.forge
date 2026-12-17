@@ -1,0 +1,3 @@
+// The next line contains bytes that are not UTF-8.
+let y = ÿþ; //~ ERROR E0100
+let z = 1;

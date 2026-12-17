@@ -1,0 +1,6 @@
+// Tabs, blank lines, trailing spaces and one CRLF line ending.
+fn	main ( )	{
+
+   	
+    let x = 1;   
+}

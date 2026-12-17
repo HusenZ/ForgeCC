@@ -1,0 +1,23 @@
+// Factorial computed two ways; the results must agree.
+//
+// Shows: recursion, `if` as an expression, mutable locals, `while`, and a
+// function body that ends in a tail expression.
+
+fn fact_rec(n: int) -> int {
+    if n <= 1 { 1 } else { n * fact_rec(n - 1) }
+}
+
+fn fact_iter(n: int) -> int {
+    let mut acc = 1;
+    let mut i = 2;
+    while i <= n {
+        acc = acc * i;
+        i = i + 1;
+    }
+    acc
+}
+
+fn main() {
+    assert(fact_rec(20) == fact_iter(20));
+    print(fact_iter(20)); // 2432902008176640000
+}

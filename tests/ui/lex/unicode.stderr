@@ -1,0 +1,33 @@
+error[E0102]: identifier `café` contains the non-ASCII character `é`
+ --> tests/ui/lex/unicode.forge:2:5
+  |
+2 | let café = 1; //~ ERROR E0102
+  |     ^^^^
+  |
+  = help: identifiers may contain only ASCII letters, digits and `_`
+
+error[E0102]: identifier `名前` contains the non-ASCII character `名`
+ --> tests/ui/lex/unicode.forge:3:5
+  |
+3 | let 名前 = 2; //~ ERROR E0102
+  |     ^^^^
+  |
+  = help: identifiers may contain only ASCII letters, digits and `_`
+
+error[E0101]: unexpected character `🦀`
+ --> tests/ui/lex/unicode.forge:4:12
+  |
+4 | let crab = 🦀; //~ ERROR E0101
+  |            ^^
+
+error[E0101]: unexpected character `→`
+ --> tests/ui/lex/unicode.forge:5:15
+  |
+5 | let arrow = a → b; //~ ERROR E0101
+  |               ^
+
+error[E0101]: unexpected characters `١٢`
+ --> tests/ui/lex/unicode.forge:6:14
+  |
+6 | let digits = ١٢; //~ ERROR E0101
+  |              ^^

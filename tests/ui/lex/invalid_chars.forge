@@ -1,0 +1,10 @@
+// Characters that cannot start any token.
+let a = 5 @ 3; //~ ERROR E0101
+let b = x # y $ z; //~ ERROR E0101 //~ ERROR E0101
+let c = a & b; //~ ERROR E0101
+let d = a | b; //~ ERROR E0101
+let e = "text"; //~ ERROR E0101 //~ ERROR E0101
+let f = 1.5; //~ ERROR E0101
+let g = [1]; //~ ERROR E0101 //~ ERROR E0101
+let h = @#$; //~ ERROR E0101
+~ ^ ? \ ` ' //~ ERROR E0101 //~ ERROR E0101 //~ ERROR E0101 //~ ERROR E0101 //~ ERROR E0101 //~ ERROR E0101

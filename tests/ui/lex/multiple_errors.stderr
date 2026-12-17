@@ -1,0 +1,38 @@
+error[E0101]: unexpected character `@`
+ --> tests/ui/lex/multiple_errors.forge:2:5
+  |
+2 | let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+  |     ^
+
+error[E0103]: invalid integer literal `0x1`
+ --> tests/ui/lex/multiple_errors.forge:2:9
+  |
+2 | let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+  |         ^^^
+  |
+  = help: only decimal integer literals are supported
+
+error[E0105]: integer literal `007` has leading zeros
+ --> tests/ui/lex/multiple_errors.forge:2:15
+  |
+2 | let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+  |               ^^^
+  |
+  = note: leading zeros are not allowed, because other languages read them as octal
+  = help: write `7`
+
+error[E0101]: unexpected character `&`
+ --> tests/ui/lex/multiple_errors.forge:2:19
+  |
+2 | let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+  |                   ^
+  |
+  = help: use `&&` for logical and; ForgeCC has no bitwise operators
+
+error[E0102]: identifier `é` contains the non-ASCII character `é`
+ --> tests/ui/lex/multiple_errors.forge:2:21
+  |
+2 | let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+  |                     ^
+  |
+  = help: identifiers may contain only ASCII letters, digits and `_`

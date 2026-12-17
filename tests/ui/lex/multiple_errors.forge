@@ -1,0 +1,3 @@
+// Several errors on one line are all reported, in source order.
+let @ = 0x1 + 007 & é; //~ ERROR E0101 //~ ERROR E0103 //~ ERROR E0105 //~ ERROR E0101 //~ ERROR E0102
+let fine = 1;
