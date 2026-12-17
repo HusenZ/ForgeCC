@@ -41,16 +41,39 @@ programs mean.
 - no input, however malformed, makes any stage panic;
 - the spec and the implementation agree.
 
+## Phase 2: native code generation (decided, not scheduled)
+
+Phase 1 runs programs only through the M5 interpreter. Phase 2 compiles them
+to native executables with a **hand-written AArch64 backend**. It uses no
+LLVM or Cranelift crates: the project builds offline with no third-party
+crates, LLVM is not installed on the development machine, and those crates
+may not be available from the package mirror.
+
+- **Pipeline:** type-checked AST → a small intermediate representation
+  (functions made of basic blocks) → AArch64 assembly text → assembled and
+  linked by the platform's own `as` and `cc`.
+- **Target:** AArch64 first, matching the development machine (Apple
+  silicon macOS). The target-specific code sits behind one interface so
+  x86-64 can be added later.
+- **Runtime checks:** integer overflow, division by zero and failed
+  `assert` are checked in the generated code and reported with the same
+  `R0xxx` codes as the interpreter.
+- **Testing:** the interpreter is the reference. Every test program must
+  print the same output, and fail with the same runtime error, when compiled
+  natively as when interpreted.
+- **Crate:** a new `forge_codegen` crate that depends on the frontend; no
+  frontend crate depends on it.
+
 ## Later phases (not scheduled)
 
-Kept out of Phase 1 on purpose: native code generation (the local machine has
-the system assembler and linker; LLVM is not installed and Cranelift is not
-in the offline crate cache, so that phase needs a decision first), an
-intermediate representation, optimisation, incremental compilation and
-caching, modules, and a richer type system. The interpreter from M5 becomes
-the reference that a native backend is tested against.
+Kept out of Phases 1 and 2 on purpose: optimisation, incremental compilation
+and caching, modules, and a richer type system.
 
 ## Decision log
 
-Decisions taken while implementing are recorded in
+Language decisions taken while implementing are recorded in
 [docs/spec.md, Appendix A](docs/spec.md#appendix-a-decisions-taken-during-m0-and-m1).
+
+| Date | Decision |
+|---|---|
+| 2026-12-17 | Native code generation uses a hand-written AArch64 backend that emits assembly for the system `as` and `cc`; no LLVM or Cranelift (see Phase 2). |
